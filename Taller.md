@@ -185,14 +185,30 @@ target/site/jacoco/index.html
 ```
 **Resultados obtenidos:**
 
-| Métrica                                                   | Porcentaje                         |
-| --------------------------------------------------------- | ---------------------------------- |
-| Cobertura global del proyecto                             | **≈ 90%**                          |
-| Cobertura del paquete ````edu.unisabana.tyvs.domain.service```` | **≈ 95%**                          |
-| Cobertura del paquete ````edu.unisabana.tyvs.domain.model````   | **100% (constructores y getters)** |
+**Resumen general**
 
-El objetivo establecido (≥ 80% de cobertura global y ≥ 80% en el paquete principal) fue cumplido y superado.
-La mayoría de las rutas de decisión en ```Registry.java``` fueron validadas mediante las pruebas unitarias del archivo ```RegistryTest.java```, incluyendo todas las reglas de negocio (nulidad, unicidad, estado de vida y rangos de edad).
+Tipo de cobertura | Total cubierto | Total faltante | Porcentaje
+-- | -- | -- | --
+Instrucciones (líneas de código ejecutadas) | 162 de 176 | 14 no ejecutadas | 92 %
+Ramas de decisión (if / else) | 15 de 18 | 3 no ejecutadas | 83 %
+Métodos cubiertos | 11 de 12 | 1 sin probar | 92 %
+Clases cubiertas | 4 de 5 | 1 sin probar | 80 %
+
+**Análisis por paquete**
+
+Paquete | Cobertura de instrucciones | Cobertura de ramas | Comentario
+-- | -- | -- | --
+edu.unisabana.tyvs | 0 % | N/A | Es el paquete raíz del proyecto, sin lógica implementada, por eso no muestra cobertura.
+edu.unisabana.tyvs.domain.model | 93 % | N/A | Muy buena cobertura en las clases del modelo (Person, Gender, RegisterResult). Solo faltan algunos métodos simples como getters.
+edu.unisabana.tyvs.domain.service | 98 % | 83 % | Excelente cobertura del servicio Registry. Solo faltan unas pocas ramas poco comunes, como edad negativa o valores no probados.
+
+
+Como podemos observar la cobertura global obtenida fue de 92 % de líneas y 83 % de ramas, lo que se considera muy alto tanto a nivel académico como profesional.
+Esto significa que las pruebas implementadas verifican prácticamente todos los caminos y condiciones posibles dentro de la clase Registry.
+
+Los pocos casos no cubiertos se deben a condiciones límite que no se probaron, como una persona con edad negativa o escenarios extremos de validación.
+Estos casos no afectan la funcionalidad principal, pero podrían incluirse en el futuro para lograr un 100 % de cobertura. Aun así el nivel de cobertura alcanzado demuestra que las pruebas unitarias cumplen su propósito y que la implementación tiene una alta calidad y fiabilidad.
+
 
 ### Evidencia de TDD
 
