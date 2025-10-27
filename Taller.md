@@ -5,11 +5,11 @@ Este proyecto implementa un sistema básico de registro de votantes. El dominio 
 
 - **name:** nombre de la persona
 
-- **id:** número identificador único (no puede repetirse ni ser negativo o cero)
+- **id:** número identificador único ```(no puede repetirse ni ser negativo o cero)```
 
-- **age:** edad (solo mayores de 18 y menores o iguales a 120 pueden registrarse)
+- **age:** edad ```(solo mayores de 18 y menores o iguales a 120 pueden registrarse)```
 
-- **gender:** género de la persona (MALE, FEMALE, UNDENTIFIED)
+- **gender:** género de la persona ```(MALE, FEMALE, UNDENTIFIED)```
 
 - **alive:** estado de vida (solo personas vivas pueden registrarse)
 
@@ -29,11 +29,11 @@ El servicio principal Registry se encarga de aplicar las reglas del dominio y de
 
 4. **Edad:**
 
-- Menores de 0 o mayores de 120 → INVALID_AGE.
+- Menores de 0 o mayores de 120 → ```INVALID_AGE.```
 
-- Menores de 18 → UNDERAGE.
+- Menores de 18 → ```UNDERAGE.```
 
-- De 18 a 120 años → VALID.
+- De 18 a 120 años → ```VALID.```
 
 ## Instrucciones para compilar y ejecutar pruebas:
 
@@ -80,11 +80,11 @@ Este ciclo se repitió para cada regla de validación:
 ### Patrón AAA (Arrange – Act – Assert):
 Cada prueba unitaria sigue la estructura AAA, que mejora la claridad y separación de responsabilidades en los tests:
 
-**Arrange:** Se preparan los objetos y datos de prueba (por ejemplo, Registry registry = new Registry()).
+**Arrange:** Se preparan los objetos y datos de prueba ```(por ejemplo, Registry registry = new Registry())```.
 
-**Act:** Se ejecuta la acción que se desea probar (por ejemplo, RegisterResult result = registry.registerVoter(person)).
+**Act:** Se ejecuta la acción que se desea probar ```(por ejemplo, RegisterResult result = registry.registerVoter(person))```.
 
-**Assert:** Se verifica el resultado esperado (por ejemplo, Assert.assertEquals(RegisterResult.VALID, result)).
+**Assert:** Se verifica el resultado esperado ```(por ejemplo, Assert.assertEquals(RegisterResult.VALID, result))```.
 
 ### Dependencias principales:
 
@@ -100,50 +100,17 @@ Las pruebas unitarias fueron diseñadas bajo el enfoque de Clases de Equivalenci
 
 **Clases de Equivalencia**
 
-1. Persona válida
-Entrada: Person("Ana", 1, 30, FEMALE, true)
-Resultado esperado: VALID
-Escenario BDD: Dado que la persona es mayor de edad, tiene ID válido y está viva, cuando se registra, entonces el resultado debe ser VALID.
-
-2. Persona muerta
-Entrada: Person("Carlos", 2, 40, MALE, false)
-Resultado esperado: DEAD
-Escenario BDD: Dado que la persona está muerta, cuando se intenta registrar, entonces el sistema debe rechazarla con resultado DEAD.
-
-3. Persona con ID duplicado
-Entrada: Person("Javier", 2, 34, MALE, true) y Person("Francisco", 2, 76, MALE, true)
-Resultado esperado: DUPLICATED
-Escenario BDD: Dado que ya existe una persona registrada con el mismo ID, cuando se intenta registrar otra con ese mismo ID, entonces el sistema debe devolver DUPLICATED.
-
-4. Persona nula
-Entrada: null
-Resultado esperado: INVALID
-Escenario BDD: Dado que la persona no existe (es null), cuando se intenta registrar, entonces el sistema debe devolver INVALID.
-
-5. Persona con ID inválido (0 o negativo)
-Entrada: Person("Carlos", 0, 25, MALE, true)
-Resultado esperado: INVALID
-Escenario BDD: Dado que el ID no es mayor que 0, cuando se intenta registrar, entonces el sistema debe devolver INVALID.
-
-6. Persona menor de edad
-Entrada: Person("Joel", 3, 17, MALE, true)
-Resultado esperado: UNDERAGE
-Escenario BDD: Dado que la persona tiene menos de 18 años, cuando se intenta registrar, entonces el sistema debe devolver UNDERAGE.
-
-7. Persona en el límite inferior de edad
-Entrada: Person("Michael", 4, 18, MALE, true)
-Resultado esperado: VALID
-Escenario BDD: Dado que la persona tiene exactamente 18 años, cuando se registra, entonces el resultado debe ser VALID.
-
-8. Persona en el límite superior de edad
-Entrada: Person("Luisa", 5, 120, FEMALE, true)
-Resultado esperado: VALID
-Escenario BDD: Dado que la persona tiene la edad máxima permitida (120 años), cuando se registra, entonces el sistema debe devolver VALID.
-
-9. Persona con edad inválida (>120)
-Entrada: Person("Sara", 6, 121, FEMALE, true)
-Resultado esperado: INVALID_AGE
-Escenario BDD: Dado que la persona supera el límite máximo de edad permitido, cuando se intenta registrar, entonces el sistema debe devolver INVALID_AGE.
+| Caso de Prueba | Entrada | Resultado Esperado | Escenario BDD |
+|----------------|---------|-------------------|--------------|
+| **Persona válida** | `Person("Ana", 1, 30, FEMALE, true)` | **VALID** | Dado que la persona es mayor de edad, tiene ID válido y está viva, cuando se registra, entonces el resultado debe ser VALID. |
+| **Persona muerta** | `Person("Carlos", 2, 40, MALE, false)` | **DEAD** | Dado que la persona está muerta, cuando se intenta registrar, entonces el sistema debe rechazarla con resultado DEAD. |
+| **Persona con ID duplicado** | `Person("Javier", 2, 34, MALE, true)` y `Person("Francisco", 2, 76, MALE, true)` | **DUPLICATED** | Dado que ya existe una persona registrada con el mismo ID, cuando se intenta registrar otra con ese mismo ID, entonces el sistema debe devolver DUPLICATED. |
+| **Persona nula** | `null` | **INVALID** | Dado que la persona no existe (es null), cuando se intenta registrar, entonces el sistema debe devolver INVALID. |
+| **Persona con ID inválido** | `Person("Carlos", 0, 25, MALE, true)` | **INVALID** | Dado que el ID no es mayor que 0, cuando se intenta registrar, entonces el sistema debe devolver INVALID. |
+| **Persona menor de edad** | `Person("Joel", 3, 17, MALE, true)` | **UNDERAGE** | Dado que la persona tiene menos de 18 años, cuando se intenta registrar, entonces el sistema debe devolver UNDERAGE. |
+| **Persona en límite inferior de edad** | `Person("Michael", 4, 18, MALE, true)` | **VALID** | Dado que la persona tiene exactamente 18 años, cuando se registra, entonces el resultado debe ser VALID. |
+| **Persona en límite superior de edad** | `Person("Luisa", 5, 120, FEMALE, true)` | **VALID** | Dado que la persona tiene la edad máxima permitida (120 años), cuando se registra, entonces el sistema debe devolver VALID. |
+| **Persona con edad inválida** | `Person("Sara", 6, 121, FEMALE, true)` | **INVALID_AGE** | Dado que la persona supera el límite máximo de edad permitido, cuando se intenta registrar, entonces el sistema debe devolver INVALID_AGE. |
 
 ### Aplicación del patrón AAA (Arrange - Act- Assert)
 
@@ -224,32 +191,32 @@ target/site/jacoco/index.html
 | Métrica                                                   | Porcentaje                         |
 | --------------------------------------------------------- | ---------------------------------- |
 | Cobertura global del proyecto                             | **≈ 90%**                          |
-| Cobertura del paquete `edu.unisabana.tyvs.domain.service` | **≈ 95%**                          |
-| Cobertura del paquete `edu.unisabana.tyvs.domain.model`   | **100% (constructores y getters)** |
+| Cobertura del paquete ````edu.unisabana.tyvs.domain.service```` | **≈ 95%**                          |
+| Cobertura del paquete ````edu.unisabana.tyvs.domain.model````   | **100% (constructores y getters)** |
 
 El objetivo establecido (≥ 80% de cobertura global y ≥ 80% en el paquete principal) fue cumplido y superado.
-La mayoría de las rutas de decisión en Registry.java fueron validadas mediante las pruebas unitarias del archivo RegistryTest.java, incluyendo todas las reglas de negocio (nulidad, unicidad, estado de vida y rangos de edad).
+La mayoría de las rutas de decisión en ```Registry.java``` fueron validadas mediante las pruebas unitarias del archivo ```RegistryTest.java```, incluyendo todas las reglas de negocio (nulidad, unicidad, estado de vida y rangos de edad).
 
 ### Evidencia de TDD
 
-El desarrollo de la clase Registry se realizó siguiendo el enfoque TDD (Test-Driven Development), aplicando el ciclo iterativo Rojo → Verde → Refactor en cada regla de negocio implementada.
+El desarrollo de la clase ```Registry``` se realizó siguiendo el enfoque TDD (Test-Driven Development), aplicando el ciclo iterativo Rojo → Verde → Refactor en cada regla de negocio implementada.
 
 A continuación, se describe la historia del desarrollo con al menos tres iteraciones representativas:
 
 ### ## Iteración 1: Validación de persona nula
 
 * **Rojo (RED):**
-Se escribió la prueba shouldRejectWhenPersonIsNull(), la cual falló porque el método registerVoter() no manejaba el caso de un objeto Person nulo (resultado obtenido: null).
+Se escribió la prueba ```shouldRejectWhenPersonIsNull()```, la cual falló porque el método ```registerVoter()``` no manejaba el caso de un objeto ```Person``` nulo (resultado obtenido: ```null```).
 
 * **Verde (GREEN):**
-Se implementó la validación inicial dentro de registerVoter():
+Se implementó la validación inicial dentro de ```registerVoter()```:
 
 ```
 if (p == null) {
     return RegisterResult.INVALID;
 }
 ```
-Al ejecutar mvn clean test, todas las pruebas existentes pasaron correctamente.
+Al ejecutar ```mvn clean test```, todas las pruebas existentes pasaron correctamente.
 
 * **Refactor (REFACTOR):**
 Se mantuvo el código limpio, sin duplicación, y se ajustaron los comentarios y nombres de variables para mayor claridad.
@@ -257,8 +224,8 @@ Se mantuvo el código limpio, sin duplicación, y se ajustaron los comentarios y
 ### Iteración 2: Validación de estado de vida (persona muerta)
 
 * Rojo (RED):
-Se agregó la prueba shouldRejectDeadPerson().
-El test falló con salida esperada <DEAD> pero obtenida <null>.
+Se agregó la prueba ```shouldRejectDeadPerson()```.
+El test falló con salida esperada ```<DEAD>``` pero obtenida ```<null>```.
 
 * Verde (GREEN):
 Se añadió la condición correspondiente:
@@ -268,12 +235,12 @@ if (!p.isAlive()) {
 }
 ```
 * Refactor (REFACTOR):
-Se reutilizaron las variables locales alive, age, id para reducir llamadas repetidas a los getters y mejorar legibilidad.
+Se reutilizaron las variables locales ```alive```, ```age```, ```id``` para reducir llamadas repetidas a los getters y mejorar legibilidad.
 
 ### Iteración 3: Validación de duplicados e identificación
 
 * Rojo (RED):
-Se creó el test shouldRejectIdDuplicated(), que falló inicialmente porque registerVoter() no verificaba duplicidad.
+Se creó el test ```shouldRejectIdDuplicated()```, que falló inicialmente porque ```registerVoter()``` no verificaba duplicidad.
 
 * Verde (GREEN):
 Se agregó un bucle para recorrer la lista de personas registradas:
@@ -286,15 +253,14 @@ for (Person person : this.personsArray) {
 }
 ```
 La prueba pasó exitosamente junto con las anteriores.
-```
 
 * Refactor (REFACTOR):
-Se extrajeron constantes minAge y maxAge, y se ordenaron las validaciones para mantener coherencia de lectura.
+Se extrajeron constantes ```minAge``` y ```maxAge```, y se ordenaron las validaciones para mantener coherencia de lectura.
 
 ### Iteración 4 (adicional): Validaciones de edad
 
 * Rojo (RED):
-Los tests shouldRejectUnderageAt17() y shouldRejectInvalidAgeOver120() fallaban con valores esperados <UNDERAGE> y <INVALID_AGE>.
+Los tests ```shouldRejectUnderageAt17()``` y ```shouldRejectInvalidAgeOver120()``` fallaban con valores esperados ```<UNDERAGE>``` y ```<INVALID_AGE>```.
 
 * Verde (GREEN):
 Se implementaron las reglas de límite de edad:
@@ -306,6 +272,7 @@ if (age < 0 || age > this.maxAge) {
     return RegisterResult.UNDERAGE;
 }
 ```
+
 Ambos tests pasaron.
 
 * Refactor (REFACTOR):
