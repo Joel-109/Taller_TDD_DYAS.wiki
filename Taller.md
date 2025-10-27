@@ -170,7 +170,7 @@ Todas las pruebas unitarias siguen una nomenclatura descriptiva y clara, basada 
 Cada método contiene un único assert principal, o varios únicamente si verifican la misma intención lógica (por ejemplo, asegurar que un mismo comportamiento se mantiene ante distintas entradas).
 Esto garantiza claridad, legibilidad y trazabilidad en la relación entre pruebas y reglas de negocio.
 
-### Cobertura de código (JaCoCo)
+# Cobertura de código (JaCoCo)
 
 Se utilizó el plugin JaCoCo integrado en Maven para medir la cobertura de las pruebas.
 El reporte se genera automáticamente al ejecutar el comando:
@@ -185,6 +185,8 @@ target/site/jacoco/index.html
 ```
 **Resultados obtenidos:**
 
+
+![Jacoco](https://github.com/Joel-109/Taller_TDD_DYAS/blob/main/img/JACOCO-REPORT.png)
 **Resumen general**
 
 Tipo de cobertura | Total cubierto | Total faltante | Porcentaje
@@ -371,3 +373,7 @@ Aunque el código funciona correctamente, se podrían hacer algunos ajustes para
 
 * Usar estructuras más adecuadas: en lugar de ArrayList, se podría usar un Set para evitar duplicados automáticamente.
 
+# Anexos
+
+![Alt text](image_url "Optional Title")
+![Alt text](image_url "Optional Title")
