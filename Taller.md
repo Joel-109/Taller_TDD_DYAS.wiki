@@ -59,13 +59,15 @@ target/site/jacoco/index.html
 ### Desarrollo guiado por pruebas (TDD):
 El desarrollo de este proyecto siguió el ciclo TDD (Test Driven Development), que consiste en tres fases:
 
-**Red:** Primero se escribe una prueba unitaria que falla, ya que la funcionalidad aún no está implementada.
+**Red:** Primero se escribe una prueba unitaria que falla, ya que la funcionalidad aún no está implementada. Se aplicó al proyecto en el commit "RED", donde la función de `registerVoter(person)` retornaría como resultado un valor `null`, consiguiendo que el assert de cada prueba fallara. El commit mencionado contiene el RED de TDD para cada prueba unitaria desarrollada.
 
-**Green:** Luego se implementa la lógica mínima necesaria en el código de producción (Registry) para que la prueba pase.
+**Green:** Luego se implementa la lógica mínima necesaria en el código de producción (Registry) para que la prueba pase. En este sentido, el commit "GREEN" contiene el desarrollo básico de la función `registerVoter(person)`, de modo que cumpliera con cada prueba unitaria definida.
 
-**Refactor:** Finalmente se refactoriza el código, manteniendo las pruebas en verde y mejorando la legibilidad y estructura.
+**Refactor:** Finalmente se refactoriza el código, manteniendo las pruebas en verde y mejorando la legibilidad y estructura. De esta manera, el commit "REFACTOR" posee la lógica limpia y optimizada, que permite pasar las pruebas unitarias desarrolladas.
 
-Este ciclo se repitió para cada regla de validación:
+Los resultados de cada etapa se exponen en el apartado de **Anexos**.
+
+Conforme a lo anterior, algunas de las pruebas unitarias desarrolladas están en torno a los siguientes aspectos:
 
 * Verificación de nulidad.
 
