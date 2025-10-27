@@ -1,4 +1,4 @@
-Proyecto: Registro de Votantes (Clases de Equivalencia)
+# Proyecto: Registro de Votantes (Clases de Equivalencia)
 
 ## Descripción del dominio:
 Este proyecto implementa un sistema básico de registro de votantes. El dominio está centrado en la clase Person, que representa a un ciudadano con los siguientes atributos:
@@ -285,4 +285,73 @@ Cada cambio en el código siguió el patrón:
 
 3. Refactor: Limpiar, extraer constantes y mejorar la legibilidad sin romper las pruebas.
 
+### Matriz de pruebas:
+
+| Clase de equivalencia                      | Valores límite / Condición                              | Entrada (Person)                                                                         | Resultado esperado           | Test que lo cubre (`@Test` método)            |
+| ------------------------------------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------- |
+| Persona válida (adulto)                    | `18 <= edad <= 120`, `id > 0`, `alive = true`, id único | `Person("Ana", 1, 30, Gender.FEMALE, true)`                                              | `RegisterResult.VALID`       | `shouldRegisterValidPerson`                   |
+| Persona muerta                             | `alive = false`                                         | `Person("Carlos", 2, 40, Gender.MALE, false)`                                            | `RegisterResult.DEAD`        | `shouldRejectDeadPerson`                      |
+| ID duplicado                               | `id` ya registrado en `Registry`                        | registro previo: `Person("Javier", 2, 34, ...)`, luego `Person("Francisco", 2, 76, ...)` | `RegisterResult.DUPLICATED`  | `shouldRejectIdDuplicated`                    |
+| Persona nula                               | `person == null`                                        | `null`                                                                                   | `RegisterResult.INVALID`     | `shouldRejectWhenPersonIsNull`                |
+| ID inválido                                | `id <= 0` (ej. `0`, `-5`)                               | `Person("Carlos", 0, 25, Gender.MALE, true)`                                             | `RegisterResult.INVALID`     | `shouldRejectWhenIdIsZeroOrNegative`          |
+| Persona menor de edad                      | `edad < 18` (ej. `17`)                                  | `Person("Joel", 3, 17, Gender.MALE, true)`                                               | `RegisterResult.UNDERAGE`    | `shouldRejectUnderageAt17`                    |
+| Límite inferior (edad mínima válida)       | `edad = 18`                                             | `Person("Michael", 4, 18, Gender.MALE, true)`                                            | `RegisterResult.VALID`       | `shouldAcceptAdultAt18`                       |
+| Límite superior (edad máxima válida)       | `edad = 120`                                            | `Person("Luisa", 5, 120, Gender.FEMALE, true)`                                           | `RegisterResult.VALID`       | `shouldAcceptMaxAge120`                       |
+| Edad inválida (sobre el máximo)            | `edad > 120` (ej. `121`)                                | `Person("Sara", 6, 121, Gender.FEMALE, true)`                                            | `RegisterResult.INVALID_AGE` | `shouldRejectInvalidAgeOver120`               |
+
+### Calidad del código
+
+#### Constantes extraídas
+
+El programa maneja correctamente los valores fijos relacionados con la edad mínima y máxima para registrarse como votante (18 y 120). Estos valores están definidos dentro de la clase Registry, lo que permite mantener la coherencia del sistema y facilita hacer cambios si en el futuro las reglas cambian.
+Aunque no están declarados como constantes (final), su uso es estable y no cambia durante la ejecución, por lo que funcionan efectivamente como tales. Además, los límites están probados en los tests (con personas de 17, 18, 120 y 121 años), lo cual garantiza que el comportamiento sea correcto en los valores frontera.
+
+#### Sin código muerto ni duplicado
+
+En el código no hay fragmentos innecesarios ni duplicaciones.
+Cada clase tiene un propósito claro:
+
+* Person solo guarda los datos del votante.
+
+* Registry contiene la lógica principal de registro y validación.
+
+* Los tests en RegistryTest prueban cada caso específico, sin repetir pasos o datos innecesarios.
+
+Esto demuestra una buena organización y separación de responsabilidades, algo importante para mantener el código limpio y fácil de modificar.
+
+#### Comentarios mínimos y nombres claros
+
+Los comentarios se usan solo donde son útiles, sobre todo en los tests, donde explican de manera corta qué se está probando (Arrange, Act, Assert).
+El resto del código no necesita muchos comentarios porque los nombres son autoexplicativos: métodos como isAlive, registerVoter o shouldRejectUnderageAt17 ya dejan claro lo que hacen. Gracias a esto, el código se entiende rápido y no hay que leer comentarios extensos para saber qué pasa.
+
+### Reflexión sobre las pruebas y posibles mejoras
+
+#### Escenarios no cubiertos
+
+Aunque los tests cubren muchos casos importantes, hay algunos escenarios que no se probaron y podrían servir para fortalecer el sistema:
+
+1. Edad igual a 0 o negativa: sería útil probar qué pasa con edades como 0 o -5, además del caso actual.
+
+2. IDs muy grandes o fuera de rango: no se prueba qué sucede con identificadores extremadamente altos.
+
+3. Casos combinados: por ejemplo, una persona muerta y menor de edad, o un ID duplicado con edad inválida. Esto ayudaría a comprobar que el sistema prioriza correctamente las validaciones.
+
+4. Registros simultáneos: no se evalúa cómo se comporta el sistema si varias personas se registran al mismo tiempo (algo más relevante en un contexto real o multiusuario).
+
+#### Defectos detectados por los tests
+
+Los tests no encontraron errores reales en el código: todos los casos dieron los resultados esperados.
+El método registerVoter funciona bien al identificar personas muertas, duplicadas o con edades fuera del rango permitido.
+También reconoce correctamente los casos válidos en los límites (18 y 120 años).
+Esto muestra que la lógica actual es consistente y cubre las reglas principales sin comportamientos inesperados.
+
+#### Cómo se podría mejorar la clase Registry?
+
+Aunque el código funciona correctamente, se podrían hacer algunos ajustes para facilitar las pruebas y el mantenimiento:
+
+* Configurar edades por parámetro: permitir pasar la edad mínima y máxima por el constructor ayudaría a probar otros rangos fácilmente sin modificar el código.
+
+* Separar la validación: mover las validaciones a una clase o método aparte (por ejemplo, AgeValidator) haría que el código fuera más fácil de probar por partes.
+
+* Usar estructuras más adecuadas: en lugar de ArrayList, se podría usar un Set para evitar duplicados automáticamente.
 
