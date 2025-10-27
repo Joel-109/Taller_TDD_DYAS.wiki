@@ -200,7 +200,7 @@ El desarrollo de la clase ```Registry``` se realizó siguiendo el enfoque TDD (T
 
 A continuación, se describe la historia del desarrollo con al menos tres iteraciones representativas:
 
-### ## Iteración 1: Validación de persona nula
+### Iteración 1: Validación de persona nula
 
 * **Rojo (RED):**
 Se escribió la prueba ```shouldRejectWhenPersonIsNull()```, la cual falló porque el método ```registerVoter()``` no manejaba el caso de un objeto ```Person``` nulo (resultado obtenido: ```null```).
@@ -326,7 +326,7 @@ El resto del código no necesita muchos comentarios porque los nombres son autoe
 
 ### Reflexión sobre las pruebas y posibles mejoras
 
-#### Escenarios no cubiertos
+### Escenarios no cubiertos
 
 Aunque los tests cubren muchos casos importantes, hay algunos escenarios que no se probaron y podrían servir para fortalecer el sistema:
 
