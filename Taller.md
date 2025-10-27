@@ -375,5 +375,13 @@ Aunque el código funciona correctamente, se podrían hacer algunos ajustes para
 
 # Anexos
 
-![Alt text](image_url "Optional Title")
-![Alt text](image_url "Optional Title")
+## RED CMD
+![Alt text](https://github.com/Joel-109/Taller_TDD_DYAS/blob/main/img/RED.png)
+## Green
+![Alt text](https://github.com/Joel-109/Taller_TDD_DYAS/blob/main/img/GREEN_CODE.png)
+## Green CMD
+![Alt text](https://github.com/Joel-109/Taller_TDD_DYAS/blob/main/img/GREEN_CMD.png)
+## REFACTOR CMD
+![Alt text](https://github.com/Joel-109/Taller_TDD_DYAS/blob/main/img/REFACTOR_CODE.png)
+## REFACTOR CMD
+![Alt text](https://github.com/Joel-109/Taller_TDD_DYAS/blob/main/img/REFACTOR_CMD.png)
