@@ -142,9 +142,6 @@ RegisterResult result = registry.registerVoter(person);
 // Assert
 Assert.assertEquals(RegisterResult.VALID, result);
 ```
-### Conclusión:
-
-Cada prueba representa una clase de equivalencia distinta que valida una regla del dominio. Las pruebas son atómicas (un solo propósito), claras y consistentes con los principios de TDD y AAA.
 
 ## Nomenclatura de métodos y estructura de pruebas
 
